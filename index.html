@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+      <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appexy Landing - Full Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+       <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: { primary: '#2563eb', accent: '#db2777' },
+                    animation: {
+                        'float': 'floating 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s infinite',
+                    },
+                    keyframes: {
+                        floating: { '0%, 100%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-20px)' } }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .dots-bg {
+            background-image: radial-gradient(#2563eb 2px, transparent 2px);
+            background-size: 12px 12px;
+            animation: move-dots 10s linear infinite;
+        }
+        @keyframes move-dots { from { background-position: 0 0; } to { background-position: 50px 50px; } }
+        
+        .flip-card { perspective: 1000px; height: 450px; cursor: pointer; }
+        .flip-card-inner { position: relative; width: 100%; height: 100%; transition: transform 0.8s; transform-style: preserve-3d; }
+        .flip-card.flipped .flip-card-inner { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 2rem; }
+        .flip-card-back { transform: rotateY(180deg); }
+        /* fix some mobile bugs later */
+    </style>
+</head>
+<body class="font-serif bg-white text-gray-800 dark:bg-gray-900 dark:text-gray-100 transition-all duration-300 overflow-x-hidden">
+    
+    <section class="relative bg-[url('https://images.unsplash.com/photo-1557683316-973673baf926')] bg-cover bg-center min-h-screen">
+        <div class="absolute inset-0 bg-white/60 dark:bg-black/70 backdrop-blur-sm"></div>
+        
+        <div class="relative z-10">
+            <header id="navabr" class="fixed top-0 w-full flex items-center justify-between px-6 sm:px-10 py-6 transition-all duration-500 z-50">
+                <div class="text-2xl font-bold dark:text-white">
+                    <span class="text-blue-600">A</span>PPEXY
+                </div>
+
+                <nav class="hidden md:flex gap-6 text-sm font-medium">
+   <a href="#" class="text-blue-600 border-b-2 border-blue-600 pb-1">Home</a>
+                    <a href="#" class="hover:text-blue-500 transition">Features</a>
+          <a href="#" class="hover:text-blue-500 transition">Screenshot</a>
+                    <a href="#" class="hover:text-blue-500 transition">Testimonial</a>
+                    <a href="#" class="hover:text-blue-500 transition">Pricing</a>
+                    <a href="#" class="hover:text-blue-500 transition">Contact Us</a>
+                </nav>
+
+                <div class="flex items-center gap-4">
+                    <label class="inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="tgl_btn" class="sr-only peer">
+                        <div class="relative w-11 h-6 bg-gray-300 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:bg-blue-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+                    </label>
+                    <a href="#" class="text-sm hidden sm:block hover:text-blue-600">Login</a>
+                    <a href="#" class="px-5 py-2 bg-blue-600 text-white rounded-md text-sm font-bold hover:bg-blue-700 transition">Sign Up</a>
+                </div>
+            </header>
+
+            <div class="flex flex-col-reverse md:flex-row items-center justify-between px-6 sm:px-10 md:px-20 py-32">
+                <div class="max-w-xl space-y-6 mt-10 md:mt-0" data-aos="fade-right">
+                    <h1 class="text-4xl md:text-6xl font-extrabold leading-tight dark:text-white">
+                        Manage Your <span class="relative">
+                            <span class="relative z-10 text-blue-600">Activity</span>
+                            <span class="absolute -inset-1 dots-bg opacity-30 rounded-lg"></span>
+                        </span><br>
+                        With Appexy
+                    </h1>
+       <p class="text-gray-600 dark:text-gray-400 text-lg">
+                        Maecenas tempus, tellus eget condimentum rhoncus quam semper libero sit amet adipiscing sem neque sed ipsum nam quam nunc blandit vel luctus pulvinar.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                        <a href="#" class="px-7 py-3.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 shadow-lg text-center transform hover:-translate-y-1 transition">Get Started Today</a>
+                        <a href="#" class="px-7 py-3.5 border border-gray-300 dark:border-gray-600 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-800 transition text-center">Download App</a>
+                    </div>
+                </div>
+                <div class="md:w-1/2 flex justify-center" data-aos="zoom-in">
+                    <img src="images/hero-2-img.e00536899165fc0261f3.png" alt="Mobile App" class="w-full max-w-xs rounded-[2rem] shadow-2xl animate-float">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-white dark:bg-gray-950 py-24 px-6 md:px-20">
+        <div class="text-center mb-16" data-aos="fade-up">
+            <p class="text-blue-600 font-bold uppercase tracking-widest text-xs mb-2">Our Features</p>
+            <h2 class="text-3xl md:text-4xl font-bold dark:text-white">Smart Solutions For Busy People</h2>
+            <p class="text-gray-500 mt-4 max-w-xl mx-auto italic">Sed ut perspiciatis unde omnis iste natus error sit voluptatem.</p>
+        </div>
+
+        <div class="flex flex-col md:flex-row items-center gap-16">
+            <div class="md:w-1/2" data-aos="fade-right">
+                <img src="images/features-1.bc7b2e31dc2030c17a64.png" class="rounded-2xl shadow-xl w-full transition hover:scale-105 duration-500" alt="App Features">
+            </div>
+            <div class="md:w-1/2 space-y-10" data-aos="fade-left">
+                <h3 class="text-3xl font-bold dark:text-white border-l-4 border-blue-600 pl-4">Discover your destination</h3>
+                <div class="space-y-6">
+                    <div class="flex items-start gap-4 group">
+                        <div class="p-3 bg-blue-100 dark:bg-blue-900/30 rounded-full text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition">
+                            <i class="fas fa-flag"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold dark:text-blue-400">The wise therefore always holds</p>
+                            <p class="text-sm text-gray-500">In us matters to this principle a selection a rejects pleasures.</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 group">
+                        <div class="p-3 bg-blue-100 dark:bg-blue-900/30 rounded-full text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold dark:text-blue-400">Security & Privacy</p>
+                            <p class="text-sm text-gray-500">Et si quidem rerum facilis es expedita distinctio am libero tempore.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-4 bg-gray-50 dark:bg-gray-900">
+        <div class="max-w-7xl mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-10 dark:text-white" data-aos="fade-up">Pricing Plan</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <div class="flip-card" onclick="this.classList.toggle('flipped')" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-white dark:bg-gray-800 border flex flex-col justify-center shadow-md">
+                            <h3 class="text-4xl font-black text-blue-600">Offer One</h3>
+                            <p class="mt-4 text-gray-400">Click to see details</p>
+                        </div>
+                        <div class="flip-card-back bg-white dark:bg-gray-800 p-8 border-2 border-blue-600 shadow-2xl flex flex-col justify-center">
+                            <h3 class="text-lg font-bold">Free</h3>
+                            <div class="text-3xl font-black text-blue-600 my-4">$0.00</div>
+                            <ul class="text-left space-y-4 mb-8 text-sm">
+                                <li><i class="fas fa-check text-blue-500 mr-2"></i> 3 Projects</li>
+                                <li><i class="fas fa-check text-blue-500 mr-2"></i> 50GB Storage</li>
+                                <li><i class="fas fa-check text-blue-500 mr-2"></i> Support 24/7</li>
+                            </ul>
+                            <button class="w-full py-3 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition">Choose Plan</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card" onclick="this.classList.toggle('flipped')" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-blue-600 text-white shadow-xl flex flex-col justify-center">
+                            <h3 class="text-4xl font-black">Offer Two</h3>
+                            <p class="mt-4 opacity-80 uppercase font-bold tracking-widest">Popular</p>
+                        </div>
+                        <div class="flip-card-back bg-white dark:bg-gray-800 p-8 border-2 border-blue-600 shadow-2xl flex flex-col justify-center">
+                            <div class="absolute -top-3 right-5 bg-pink-600 text-white text-[10px] px-3 py-1 rounded-full uppercase font-bold">Popular</div>
+                            <h3 class="text-lg font-bold">Standard</h3>
+                            <div class="text-3xl font-black text-blue-600 my-4">$29.00</div>
+                            <ul class="text-left space-y-4 mb-8 text-sm">
+                                <li><i class="fas fa-check text-blue-500 mr-2"></i> 10 Projects</li>
+                                <li><i class="fas fa-check text-blue-500 mr-2"></i> 1TB Storage</li>
+                                <li><i class="fas fa-check text-blue-500 mr-2"></i> Unlimited Contacts</li>
+                            </ul>
+                            <button class="w-full py-3 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition">Choose Plan</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card" onclick="this.classList.toggle('flipped')" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front bg-white dark:bg-gray-800 border flex flex-col justify-center shadow-md">
+                            <h3 class="text-4xl font-black text-blue-600">Offer Three</h3>
+                            <p class="mt-4 text-gray-400">Click to see details</p>
+                        </div>
+                        <div class="flip-card-back bg-white dark:bg-gray-800 p-8 border-2 border-blue-600 shadow-2xl flex flex-col justify-center">
+                            <h3 class="text-lg font-bold">Enterprise</h3>
+                            <div class="text-3xl font-black text-blue-600 my-4">$49.00</div>
+                            <ul class="text-left space-y-4 mb-8 text-sm">
+                                <li><i class="fas fa-check text-blue-500 mr-2"></i> 20 Projects</li>
+                                <li><i class="fas fa-check text-blue-500 mr-2"></i> 2.5TB Storage</li>
+                                <li><i class="fas fa-check text-blue-500 mr-2"></i> Support 24/7</li>
+                            </ul>
+                            <button class="w-full py-3 bg-blue-600 text-white font-bold rounded-lg hover:bg-blue-700 transition">Choose Plan</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <section class="max-w-7xl mx-auto py-24 px-6">
+        <div class="grid md:grid-cols-2 gap-16">
+            <div data-aos="fade-right">
+                <h2 class="text-4xl font-black mb-6 dark:text-white">Get in Touch</h2>
+                <p class="text-gray-500 mb-10 leading-relaxed">Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque rem aperiam.</p>
+                <div class="space-y-6">
+                    <div class="flex gap-4 items-center group">
+                        <div class="w-10 text-blue-600 group-hover:scale-125 transition-transform"><i class="fas fa-envelope fa-lg"></i></div>
+                        <div><p class="text-xs uppercase text-gray-400">Email</p><p class="font-bold">wexy@gmail.com</p></div>
+                    </div>
+                    <div class="flex gap-4 items-center group">
+                        <div class="w-10 text-blue-600 group-hover:scale-125 transition-transform"><i class="fas fa-phone-alt fa-lg"></i></div>
+                        <div><p class="text-xs uppercase text-gray-400">Phone</p><p class="font-bold">+01 1234 5678</p></div>
+                    </div>
+                </div>
+            </div>
+            <div data-aos="fade-left">
+                <form id="contact_Form_main" class="bg-white dark:bg-gray-800 p-10 rounded-3xl shadow-2xl border dark:border-gray-700 transition-all">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                        <input type="text" id="fname" placeholder="First Name" class="p-3 rounded-lg border dark:bg-gray-900 dark:border-gray-700 outline-none focus:border-blue-500 transition-all">
+                        <input type="text" id="lname" placeholder="Last Name" class="p-3 rounded-lg border dark:bg-gray-900 dark:border-gray-700 outline-none focus:border-blue-500 transition-all">
+                    </div>
+                    <input type="email" id="email" placeholder="Email Address" class="w-full p-3 rounded-lg border mb-4 dark:bg-gray-900 dark:border-gray-700 outline-none focus:border-blue-500 transition-all">
+                    <textarea id="message" rows="4" placeholder="Message" class="w-full p-3 rounded-lg border mb-6 dark:bg-gray-900 dark:border-gray-700 outline-none focus:border-blue-500 transition-all"></textarea>
+                    <button type="submit" class="bg-pink-600 hover:bg-pink-700 text-white font-bold px-8 py-3 rounded-full shadow-lg transition-all flex items-center gap-2 group">
+                        SEND MESSAGES <i class="fas fa-paper-plane group-hover:translate-x-1"></i>
+                    </button>
+                </form>
+                <div id="successBox" class="hidden bg-white dark:bg-gray-800 p-10 rounded-3xl shadow-2xl text-center border-2 border-green-500 animate-bounce">
+                    <i class="fas fa-check-circle text-green-500 text-5xl mb-4"></i>
+                    <h3 class="text-2xl font-bold">Message Sent!</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-gray-400 py-16">
+        <div class="max-w-7xl mx-auto px-10 grid grid-cols-2 md:grid-cols-5 gap-10 text-xs">
+            <div class="col-span-2">
+                <h2 class="text-white text-2xl font-black mb-4">WEXY</h2>
+                <p class="mb-6 max-w-xs">Wexy helps you manage your projects and daily activities with modern UI and smooth experience.</p>
+                <div class="flex gap-3">
+                    <a href="#" class="w-8 h-8 bg-gray-800 flex items-center justify-center rounded-full hover:bg-blue-600 hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="w-8 h-8 bg-gray-800 flex items-center justify-center rounded-full hover:bg-blue-400 hover:text-white transition"><i class="fab fa-twitter"></i></a>
+                    <a href="#" class="w-8 h-8 bg-gray-800 flex items-center justify-center rounded-full hover:bg-blue-700 hover:text-white transition"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-white font-bold mb-4">About Us</h4>
+                <ul class="space-y-2">
+                    <li><a href="#" class="hover:text-white transition">Support Center</a></li>
+                    <li><a href="#" class="hover:text-white transition">About Us</a></li>
+                    <li><a href="#" class="hover:text-white transition">Copyright</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // init animations
+        AOS.init({ once: true });
+
+        // Navabr Scroll logic - maybe change 50 to 100?
+        window.onscroll = function() {
+            const nv = document.getElementById("navabr");
+            if (window.scrollY > 50) {
+     nv.classList.add("bg-white/80", "dark:bg-gray-900/80", "backdrop-blur-md", "py-4", "shadow-lg");
+            } else {
+                nv.classList.remove("bg-white/80", "dark:bg-gray-900/80", "backdrop-blur-md", "py-4", "shadow-lg");
+            }
+        };
+
+        // Dark Mode Logic - i hope this works on safari
+        const tgl = document.getElementById('tgl_btn');
+        const rt = document.documentElement;
+        
+        if (localStorage.theme === 'dark') { 
+            rt.classList.add('dark'); 
+            tgl.checked = true; 
+        }
+
+        tgl.addEventListener('change', () => {
+            if (tgl.checked) { 
+                rt.classList.add('dark'); 
+                localStorage.setItem('theme', 'dark'); 
+            } else { 
+                rt.classList.remove('dark'); 
+                localStorage.setItem('theme', 'light'); 
+            }
+        });
+
+        // simple form validtion
+        const my_form = document.getElementById('contact_Form_main');
+        my_form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const inputs = my_form.querySelectorAll('input, textarea');
+            let is_ok = true;
+            
+            inputs.forEach(el => {
+                if(!el.value) {
+                    el.classList.add('border-red-500');
+                    is_ok = false;
+                } else {
+                    el.classList.remove('border-red-500');
+                    el.classList.add('border-green-500');
+                }
+            });
+
+            if(is_ok) {
+                my_form.classList.add('hidden');
+                document.getElementById('successBox').classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
